@@ -23,15 +23,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Luggage
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
@@ -62,6 +66,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,6 +88,8 @@ import com.rhlambertucci.splittrip.util.TripDateUtil
 fun DashboardScreen(
     viewModel: TripViewModel,
     onTripClick: (String) -> Unit,
+    isDarkTheme: Boolean = false,
+    onToggleTheme: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val trips by viewModel.tripsState.collectAsStateWithLifecycle()
@@ -109,6 +117,36 @@ fun DashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                    }
+                },
+                actions = {
+                    TextButton(
+                        onClick = onToggleTheme,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .padding(end = 4.dp)
+                            .semantics {
+                                contentDescription = if (isDarkTheme) {
+                                    "Mudar para tema claro"
+                                } else {
+                                    "Mudar para tema escuro"
+                                }
+                            }
+                    ) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (isDarkTheme) "Claro" else "Escuro",
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -200,8 +238,10 @@ fun DashboardScreen(
             initialTrip = null,
             onDismiss = { showCreateSheet = false },
             onSave = { name, startDateIso, totalDays ->
-                viewModel.addTrip(name, startDateIso, totalDays)
                 showCreateSheet = false
+                viewModel.addTrip(name, startDateIso, totalDays) { createdTrip ->
+                    onTripClick(createdTrip.id)
+                }
             }
         )
     }
@@ -251,6 +291,11 @@ private fun TripCard(
     val participantCount = bundle.participants.size
     val partialCount = bundle.settlements.size
     val allSettled = participantCount > 0 && bundle.expenses.isNotEmpty() && (calculation?.finalTransfers?.isEmpty() == true)
+    val expenseCountLabel = when (bundle.expenses.size) {
+        0 -> "Nenhuma despesa"
+        1 -> "1 despesa"
+        else -> "${bundle.expenses.size} despesas"
+    }
 
     Card(
         shape = MaterialTheme.shapes.large,
@@ -399,6 +444,37 @@ private fun TripCard(
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = expenseCountLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = "Abrir viagem",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }

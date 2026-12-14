@@ -52,10 +52,16 @@ class TripViewModel(private val repository: TripRepository) : ViewModel() {
         _selectedTripId.value = tripId
     }
 
-    fun addTrip(name: String, startDateIso: String, totalDays: Int) {
+    fun addTrip(
+        name: String,
+        startDateIso: String,
+        totalDays: Int,
+        onCreated: ((Trip) -> Unit)? = null
+    ) {
         viewModelScope.launch {
             val trip = repository.addTrip(name, startDateIso, totalDays)
             _selectedTripId.value = trip.id
+            onCreated?.invoke(trip)
         }
     }
 

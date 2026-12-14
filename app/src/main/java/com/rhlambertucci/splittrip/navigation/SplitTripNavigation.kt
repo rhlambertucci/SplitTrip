@@ -19,6 +19,8 @@ import com.rhlambertucci.splittrip.ui.viewmodel.TripViewModel
 @Composable
 fun SplitTripNavigation(
     seedSampleTrip: Boolean = false,
+    isDarkTheme: Boolean = false,
+    onToggleTheme: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -41,6 +43,8 @@ fun SplitTripNavigation(
             entry<DashboardRoute> {
                 DashboardScreen(
                     viewModel = viewModel,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
                     onTripClick = { tripId ->
                         viewModel.selectTrip(tripId)
                         backStack.add(TripDetailRoute(tripId))
@@ -54,6 +58,8 @@ fun SplitTripNavigation(
                 }
                 TripDetailScreen(
                     viewModel = viewModel,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
                     onBack = { backStack.removeLastOrNull() },
                     onNavigateToSettlement = { startPartial, preselectedIds ->
                         backStack.add(

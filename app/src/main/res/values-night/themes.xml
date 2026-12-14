@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SplitTrip" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/launch_background_dark</item>
+    <style name="Theme.SplitTrip" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background_light</item>
     </style>
 
-    <color name="launch_background_dark">#161412</color>
+    <color name="launch_background_light">#F6F3EC</color>
 </resources>

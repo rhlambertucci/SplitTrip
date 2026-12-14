@@ -61,6 +61,18 @@ class TripViewModelTest {
     }
 
     @Test
+    fun addTripInvokesOnCreatedCallbackWithNewTrip() = runTest(testDispatcher) {
+        var createdTrip: Trip? = null
+        viewModel.addTrip("Réveillon Salvador", "2026-12-28", 7) { trip ->
+            createdTrip = trip
+        }
+
+        assertNotNull(createdTrip)
+        assertEquals("Réveillon Salvador", createdTrip?.name)
+        assertEquals(createdTrip?.id, viewModel.selectedTripId.value)
+    }
+
+    @Test
     fun addTripParticipantsExpenseAndPartialCheckout() = runTest(testDispatcher) {
         val job1 = backgroundScope.launch { viewModel.selectedTripBundle.collect {} }
         val job2 = backgroundScope.launch { viewModel.tripCalculation.collect {} }

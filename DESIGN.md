@@ -121,7 +121,7 @@ Every layout choice favors scannable arithmetic and unambiguous state: who staye
 - Single Roboto typographic system in `sp` with tabular numerals (`tnum`) enforced across all currency, date, and day-count roles
 - Borderless ledger dividers and tonal separation replacing nested bordered cards
 - Signature `OccupancyTimelineRibbon` (`D1..DN`) encoding exact calendar presence and early-checkout settlement per group
-- First-class light and dark color schemes with explicit `inversePrimary` Snackbar tokens and zero M3 purple fallback hues
+- Light theme ("Linho & Terracota") set as the default regardless of system dark mode, with an in-app Light/Dark toggle persisted locally alongside explicit `inversePrimary` Snackbar tokens and zero M3 purple fallback hues
 
 ## Colors
 The palette anchors structural surfaces in sun-bleached limestone and clay while reserving saturated burnt terracotta for primary actions and botanical sage, sunlit ochre, and brick crimson strictly for semantic financial states and category encoding.

@@ -19,8 +19,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Group
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.ShoppingCart
@@ -94,6 +96,8 @@ fun TripDetailScreen(
     viewModel: TripViewModel,
     onBack: () -> Unit,
     onNavigateToSettlement: (startInPartialCheckout: Boolean, preselectedIds: List<String>?) -> Unit,
+    isDarkTheme: Boolean = false,
+    onToggleTheme: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val bundle by viewModel.selectedTripBundle.collectAsStateWithLifecycle()
@@ -255,6 +259,16 @@ fun TripDetailScreen(
                         }
                     },
                     actions = {
+                        IconButton(onClick = onToggleTheme) {
+                            Icon(
+                                imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                                contentDescription = if (isDarkTheme) {
+                                    "Mudar para tema claro"
+                                } else {
+                                    "Mudar para tema escuro"
+                                }
+                            )
+                        }
                         if (bundle != null) {
                             IconButton(onClick = { showEditTripSheet = true }) {
                                 Icon(Icons.Rounded.Edit, contentDescription = "Editar viagem")
