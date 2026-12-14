@@ -4,15 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.rhlambertucci.splittrip.util.TripDateUtil
@@ -28,41 +25,16 @@ fun DayChipSelector(
     title: String = "Dias incluídos"
 ) {
     val safeDays = maxOf(1, totalDays)
-    val allDays = (1..safeDays).toSet()
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (safeDays >= 3) {
-                    TextButton(
-                        onClick = { onSelectionChange(setOf(1, 2)) },
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) {
-                        Text("Só dias 1–2")
-                    }
-                }
-                TextButton(
-                    onClick = {
-                        onSelectionChange(if (selectedDays.size == safeDays) setOf(1) else allDays)
-                    },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text(if (selectedDays.size == safeDays) "Limpar" else "Todos ($safeDays)")
-                }
-            }
-        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
 
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
