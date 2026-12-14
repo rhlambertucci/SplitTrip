@@ -1,0 +1,21 @@
+# Gradle & Android Build Outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+build/
+app/build/
+captures/
+output/
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Impeccable ephemeral runtime directories (keep PRODUCT.md, DESIGN.md, .impeccable/config.json, .impeccable/surfaces/, .impeccable/design.json tracked)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json

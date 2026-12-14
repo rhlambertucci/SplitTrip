@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T13:32:00-03:00",
+  "title": "Design System: SplitTrip",
+  "extensions": {
+    "colorMeta": {
+      "limestone-linen": {
+        "role": "background",
+        "displayName": "Limestone Linen",
+        "canonical": "#F6F3EC",
+        "tonalRamp": ["#211E19", "#3B362E", "#595247", "#797164", "#9A9183", "#BDB5A8", "#DFD8CD", "#F6F3EC"]
+      },
+      "warm-card": {
+        "role": "surfaceContainerLowest",
+        "displayName": "Warm Card Surface",
+        "canonical": "#FFFDF9",
+        "tonalRamp": ["#26231D", "#443E35", "#655E52", "#878073", "#ABA497", "#CDC6BA", "#EAE4D9", "#FFFDF9"]
+      },
+      "sand-clay": {
+        "role": "surfaceContainer",
+        "displayName": "Sand Clay Chrome",
+        "canonical": "#ECE6DA",
+        "tonalRamp": ["#221E17", "#3B352B", "#574E41", "#766C5C", "#968C7B", "#B7AE9E", "#D6CEC0", "#ECE6DA"]
+      },
+      "atlantic-ink": {
+        "role": "onBackground",
+        "displayName": "Atlantic Ink",
+        "canonical": "#172126",
+        "tonalRamp": ["#0E1418", "#172126", "#2C3940", "#45545C", "#63727A", "#86959D", "#B2BFC6", "#E1E9ED"]
+      },
+      "burnt-terracotta": {
+        "role": "primary",
+        "displayName": "Burnt Terracotta",
+        "canonical": "#B54A2A",
+        "tonalRamp": ["#3C1408", "#5C1E0B", "#862F15", "#B54A2A", "#CF6849", "#EA8B6D", "#F4B49F", "#FBE3DA"]
+      },
+      "botanical-sage": {
+        "role": "secondary",
+        "displayName": "Botanical Sage",
+        "canonical": "#2A6B4F",
+        "tonalRamp": ["#0A2419", "#154731", "#1F5840", "#2A6B4F", "#478A6C", "#72C79E", "#AEDDC5", "#E2F1E9"]
+      },
+      "sunlit-ochre": {
+        "role": "tertiary",
+        "displayName": "Sunlit Ochre",
+        "canonical": "#8E6319",
+        "tonalRamp": ["#2C1D04", "#543908", "#714E0F", "#8E6319", "#B2822E", "#E6BA66", "#F2D59D", "#FAF0DA"]
+      },
+      "brick-crimson": {
+        "role": "error",
+        "displayName": "Brick Crimson",
+        "canonical": "#B33A3A",
+        "tonalRamp": ["#3B0C0C", "#6B1818", "#8F2727", "#B33A3A", "#D05B59", "#F08A86", "#F7B7B5", "#FCE5E4"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Small", "purpose": "Hero trip totals and pending settlement amounts." },
+      "headline": { "displayName": "Headline Medium / Small", "purpose": "Bottom sheet headers and transfer totals." },
+      "title": { "displayName": "Title Large / Medium / Small", "purpose": "App bar context, section headers, and card titles." },
+      "body": { "displayName": "Body Large / Medium / Small", "purpose": "Ledger line proofs, metadata, and date ranges." },
+      "label": { "displayName": "Label Large / Medium / Small", "purpose": "Buttons, status badges, chips, and D1..DN day cells." }
+    },
+    "shadows": [
+      { "name": "tonal-flat", "value": "none", "purpose": "Cards rely on 1dp #D8D0C2 / #3D362E borders and surface luminance steps instead of drop shadows." },
+      { "name": "fab-resting", "value": "0 4px 12px rgba(23, 33, 38, 0.16)", "purpose": "Standard Material 3 FAB lift above scrolling ledger lists." }
+    ],
+    "motion": [
+      { "name": "state-crossfade-in", "value": "cubic-bezier(0.2, 0.0, 0.0, 1.0) 180ms", "purpose": "Tab switches, settlement mode switches, and inline notes reveal." },
+      { "name": "state-crossfade-out", "value": "cubic-bezier(0.2, 0.0, 0.0, 1.0) 140ms", "purpose": "Outgoing tab or settlement pane exit." }
+    ],
+    "breakpoints": [
+      { "name": "compact-phone", "value": "0dp..599dp" },
+      { "name": "expanded-rail", "value": "600dp+" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-emphasis pill CTA for primary trip creation, settlement confirmation, and WhatsApp sharing.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Confirmar acerto de saída</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: none; border-radius: 26px; background: #B54A2A; color: #FFFFFF; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: opacity 150ms ease; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:focus-visible { outline: 2px solid #172126; outline-offset: 2px; } .ds-btn-primary:active { opacity: 0.84; }"
+    },
+    {
+      "name": "Tonal Action Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary action pill for early checkout entry without competing with final closing CTA.",
+      "html": "<button class=\"ds-btn-tonal\" type=\"button\">Acerto de saída</button>",
+      "css": ".ds-btn-tonal { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border: none; border-radius: 26px; background: #E2F1E9; color: #154731; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background 150ms ease; } .ds-btn-tonal:hover { background: #D2E8DC; } .ds-btn-tonal:focus-visible { outline: 2px solid #2A6B4F; outline-offset: 2px; } .ds-btn-tonal:active { background: #C2DFCF; }"
+    },
+    {
+      "name": "Occupancy Timeline Ribbon",
+      "kind": "custom",
+      "refersTo": "ribbon-cell-settled",
+      "description": "Signature D1..DN stay-occupancy bar showing open vs settled check-capped guest days.",
+      "html": "<div class=\"ds-ribbon\"><span class=\"ds-day ds-day-settled\">D1 ✓</span><span class=\"ds-day ds-day-settled\">D2 ✓</span><span class=\"ds-day ds-day-absent\">D3</span><span class=\"ds-day ds-day-absent\">D4</span><span class=\"ds-day ds-day-absent\">D5</span><span class=\"ds-day ds-day-absent\">D6</span><span class=\"ds-day ds-day-absent\">D7</span></div>",
+      "css": ".ds-ribbon { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; } .ds-day { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; border-radius: 6px; font-family: Roboto, sans-serif; font-size: 11px; font-variant-numeric: tabular-nums; } .ds-day-settled { background: #E2F1E9; color: #154731; border: 1px solid rgba(42,107,79,0.55); font-weight: 700; } .ds-day-open { background: #FBE3DA; color: #5C1E0B; border: 1px solid rgba(181,74,42,0.45); font-weight: 700; } .ds-day-absent { background: #F6F3EC; color: #515B60; border: 1px solid #D8D0C2; font-weight: 500; }"
+    },
+    {
+      "name": "Ledger Card",
+      "kind": "card",
+      "refersTo": "card-ledger",
+      "description": "Bordered warm card container with internal hairline dividers and paired balance proof.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Casal (Diego &amp; Bia)</div><div class=\"ds-card-sub\">Dias 1–2 · Diego, Bia</div><div class=\"ds-pill-debt\"><span>Saldo a pagar</span><strong>R$ 733,33</strong></div></div>",
+      "css": ".ds-card { background: #FFFDF9; color: #172126; border: 1px solid #D8D0C2; border-radius: 20px; padding: 16px; font-family: Roboto, sans-serif; } .ds-card-title { font-size: 16px; font-weight: 600; } .ds-card-sub { font-size: 12px; color: #515B60; margin-bottom: 10px; } .ds-pill-debt { display: flex; justify-content: space-between; align-items: center; background: #FCE5E4; color: #6B1818; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Shopping Status Chip",
+      "kind": "chip",
+      "refersTo": "status-pill-debt",
+      "description": "Compact dropdown status chip consolidating all four shopping item states into one control.",
+      "html": "<button class=\"ds-status-chip\" type=\"button\">Comprado <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 10l5 5 5-5z\"/></svg></button>",
+      "css": ".ds-status-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: none; border-radius: 10px; background: #E2F1E9; color: #154731; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-status-chip:hover { filter: brightness(0.97); } .ds-status-chip:focus-visible { outline: 2px solid #2A6B4F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outlined Input",
+      "kind": "input",
+      "refersTo": "card-ledger",
+      "description": "Standard Material 3 outlined field accepting comma or dot Brazilian decimal entry.",
+      "html": "<label class=\"ds-field\"><span>Valor do Pix (R$)</span><input class=\"ds-input\" type=\"text\" value=\"733,33\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: Roboto, sans-serif; font-size: 12px; color: #515B60; } .ds-input { min-height: 48px; padding: 0 14px; border: 1px solid #8B8275; border-radius: 10px; background: #FFFDF9; color: #172126; font-size: 16px; font-variant-numeric: tabular-nums; } .ds-input:focus-visible { outline: 2px solid #B54A2A; border-color: #B54A2A; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Caderno de Pousada",
+    "overview": "SplitTrip treats shared trip accounting like a warm, well-kept Brazilian guesthouse register rather than a cold spreadsheet or generic fintech split clone. Surfaces rest on warm limestone-linen paper and sand-clay structural chrome, letting deep Atlantic ink and burnt terracotta establish calm daylight readability under harsh sun at a beach house or country sítio, while transitioning effortlessly to a warm espresso dark scheme (\"Noite na Varanda\") for late-night closing math.\n\nEvery layout choice favors scannable arithmetic and unambiguous state: who stayed which calendar days, what each day cost, who already settled mid-trip (\"Quitado\"), and who still owes Pix transfers. Material 3 components, touch targets, Edge-to-Edge window insets, and adaptive compact/expanded navigation remain strictly native Android.",
+    "keyCharacteristics": [
+      "Warm limestone-linen (#F6F3EC) and sand-clay (#ECE6DA) tonal layers replacing generic stark-white or mint-green finance defaults",
+      "Single Roboto typographic system in sp with tabular numerals (tnum) enforced across all currency, date, and day-count roles",
+      "Borderless ledger dividers and tonal separation replacing nested bordered cards",
+      "Signature OccupancyTimelineRibbon (D1..DN) encoding exact calendar presence and early-checkout settlement per group",
+      "First-class light and dark color schemes with explicit inversePrimary Snackbar tokens and zero M3 purple fallback hues"
+    ],
+    "rules": [
+      {
+        "name": "The Semantic State Discipline Rule.",
+        "body": "Never spend terracotta, sage, ochre, or crimson as arbitrary card decoration; sage always signifies settled/positive credit, crimson signifies owed debt/error, and ochre signifies partial/warning state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full-Opacity Ink Rule.",
+        "body": "Never lower alpha on onSurfaceVariant below 1.0 inside cards, credit footers, or absent ribbon cells; use surfaceContainerLow vs surfaceContainerLowest shifts for subtle hierarchy while keeping >= 4.5:1 text contrast.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do enable fontFeatureSettings = \"tnum\" on all currency, percentage, date, and day-count typography roles so columns align vertically.",
+      "Do separate adjacent interactive IconButtons and action controls by at least 8dp and keep every touch target at least 48dp tall.",
+      "Do use AnimatedContent and AnimatedVisibility with short durations (140ms-200ms) to signal tab, mode, and status state changes.",
+      "Do replace nested bordered boxes inside cards with borderless columns separated by 1dp HorizontalDivider / VerticalDivider hairlines.",
+      "Do explicitly define inverseSurface, inverseOnSurface, and inversePrimary in both light and dark Material 3 color schemes so Snackbar actions render in terracotta instead of baseline purple."
+    ],
+    "donts": [
+      "Don't place emojis or Unicode arrows (→) in screen titles, dialog headers, or transfer cards — always use Icons.Rounded.* and Icons.AutoMirrored.Rounded.* vector icons.",
+      "Don't duplicate whole-card click listeners alongside an explicit Edit pencil IconButton on single-item cards.",
+      "Don't lower text alpha on onSurfaceVariant inside footers or absent day cells below 1.0f.",
+      "Don't embed four-button status chip strips inside every repeating list card when a compact dropdown status chip handles all four states cleanly.",
+      "Don't omit .imePadding() on scrolling lists containing inline OutlinedTextField inputs under enableEdgeToEdge()."
+    ]
+  }
+}
